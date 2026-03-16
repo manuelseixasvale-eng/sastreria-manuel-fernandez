@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description"
+    content="Reserve su cita en Sastrería Manuel Fernández — Madrid. Primera consulta sin cargo. Trajes a medida desde 1978." />
+  <title>Contacto y Reservas — Sastrería Manuel Fernández</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400;1,600&family=Raleway:wght@200;300;400&family=JetBrains+Mono:wght@300;400&display=swap"
+    rel="stylesheet" />
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+
+<body>
+
+  <!-- =========================================================
+       NAVIGATION
+  ========================================================= -->
+  <nav class="nav load-hidden" data-load-delay="0">
+    <a href="index.html" class="nav__logo">
+      Manuel Fernández
+      <span>Sastrería · Madrid</span>
+    </a>
+
+    <div class="nav__links">
+      <a href="index.html" class="nav__link">Inicio</a>
+      <a href="servicios.html" class="nav__link">Servicios</a>
+      <a href="historia.html" class="nav__link">Historia</a>
+      <a href="contacto.html" class="nav__cta"><span>Reservar</span></a>
+    </div>
+
+    <button class="nav__hamburger" aria-label="Abrir menú" type="button">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+  </nav>
+
+  <!-- =========================================================
+       PAGE HERO — typographic, no photo
+  ========================================================= -->
+  <section class="ctc-hero">
+    <div class="ctc-hero__grain" aria-hidden="true">
+      <svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%">
+        <filter id="ctc-hero-grain">
+          <feTurbulence type="fractalNoise" baseFrequency="0.68" numOctaves="4" stitchTiles="stitch"/>
+          <feColorMatrix type="saturate" values="0"/>
+        </filter>
+        <rect width="100%" height="100%" filter="url(#ctc-hero-grain)" opacity="0.06"/>
+      </svg>
+    </div>
+    <span class="ctc-hero__ghost" aria-hidden="true">Reservar</span>
+    <div class="ctc-hero__content">
+      <div class="page-hero__text-block">
+        <span class="page-hero__eyebrow">Dé el Primer Paso</span>
+        <div class="page-hero__hero-rule" aria-hidden="true"></div>
+        <h1 class="page-hero__title page-hero__title--split">
+          <span class="ph-line-light">Reserve su</span>
+          <span class="ph-line-bold">Medida</span>
+        </h1>
+      </div>
+      <span class="ctc-hero__corner-stat" aria-hidden="true">Primera consulta sin cargo</span>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       CONTACT SPLIT
+  ========================================================= -->
+  <div class="ctc-split">
+
+    <!-- LEFT: Sticky portrait photo -->
+    <div class="ctc-photo">
+      <img src="photos/female-client.png" alt="Cliente en consulta de sastrería" loading="lazy">
+    </div>
+
+    <!-- RIGHT: Info + Form -->
+    <div class="ctc-body">
+
+      <!-- Info block -->
+      <div class="ctc-info">
+        <p class="label label--gold label--mb">Visítenos</p>
+        <h2 class="ctc-info__title">Primera consulta<br>sin compromiso</h2>
+        <p class="ctc-info__sub">Le dedicamos el tiempo que necesite. Sin prisa. Sin precio.</p>
+
+        <div class="ctc-details">
+          <div class="ctc-detail">
+            <span class="ctc-detail__label">Dirección</span>
+            <span class="ctc-detail__value">Calle Serrano, 42<br>28001 Madrid, España</span>
+          </div>
+          <div class="ctc-detail">
+            <span class="ctc-detail__label">Horario</span>
+            <span class="ctc-detail__value">
+              Lunes a Viernes · 10:00 — 19:00<br>
+              Sábados · 10:00 — 14:00
+            </span>
+          </div>
+          <div class="ctc-detail">
+            <span class="ctc-detail__label">Teléfono</span>
+            <a href="tel:+34915550178" class="ctc-detail__value">+34 91 555 0178</a>
+          </div>
+          <div class="ctc-detail">
+            <span class="ctc-detail__label">Email</span>
+            <a href="mailto:info@manuelfernandez.es" class="ctc-detail__value">info@manuelfernandez.es</a>
+          </div>
+        </div>
+
+        <p class="ctc-info__quote">"El lujo es tener tiempo<br>para hacer las cosas bien."</p>
+      </div>
+
+      <!-- Gold divider -->
+      <div class="ctc-divider" aria-hidden="true"></div>
+
+      <!-- Form block -->
+      <div class="ctc-form-block">
+        <h2 class="ctc-form__heading">Solicite su cita</h2>
+        <p class="ctc-form__sub">Completaremos la reserva en menos de 24 horas</p>
+
+        <form class="form ctc-form" novalidate>
+
+          <div class="form__row">
+            <div class="form__field">
+              <label class="form__label" for="nombre">Nombre</label>
+              <input class="form__input" type="text" id="nombre" name="nombre" placeholder="Javier"
+                autocomplete="given-name" required />
+            </div>
+            <div class="form__field">
+              <label class="form__label" for="apellidos">Apellidos</label>
+              <input class="form__input" type="text" id="apellidos" name="apellidos" placeholder="García López"
+                autocomplete="family-name" required />
+            </div>
+          </div>
+
+          <div class="form__row">
+            <div class="form__field">
+              <label class="form__label" for="email">Correo electrónico</label>
+              <input class="form__input" type="email" id="email" name="email" placeholder="javier@empresa.es"
+                autocomplete="email" required />
+            </div>
+            <div class="form__field">
+              <label class="form__label" for="telefono">Teléfono</label>
+              <input class="form__input" type="tel" id="telefono" name="telefono" placeholder="+34 6XX XXX XXX"
+                autocomplete="tel" />
+            </div>
+          </div>
+
+          <div class="form__field">
+            <label class="form__label" for="servicio">Servicio de interés</label>
+            <select class="form__select" id="servicio" name="servicio">
+              <option value="" disabled selected>Seleccione un servicio</option>
+              <option value="traje-medida">Traje a Medida</option>
+              <option value="traje-novio">Traje de Novio</option>
+              <option value="camisa-medida">Camisa a Medida</option>
+              <option value="alteraciones">Alteraciones y Arreglos</option>
+              <option value="corporativo">Uniforme Corporativo</option>
+              <option value="accesorios">Accesorios</option>
+              <option value="consulta">Consulta General</option>
+            </select>
+          </div>
+
+          <div class="form__field">
+            <label class="form__label" for="fecha">Fecha preferida</label>
+            <input class="form__input" type="date" id="fecha" name="fecha" min="" />
+          </div>
+
+          <div class="form__field">
+            <label class="form__label" for="mensaje">Mensaje (opcional)</label>
+            <textarea class="form__textarea" id="mensaje" name="mensaje"
+              placeholder="Cuéntenos brevemente para qué ocasión necesita el traje..."
+              rows="3"></textarea>
+          </div>
+
+          <button type="submit" class="btn btn--gold btn--full">
+            <span>Enviar Solicitud</span>
+          </button>
+
+          <p class="form__privacy">
+            Sus datos están seguros. No los compartiremos con terceros.<br>
+            Responderemos en menos de 24 horas en días laborables.
+          </p>
+
+        </form>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- =========================================================
+       LOCATION STRIP
+  ========================================================= -->
+  <div class="location-strip">
+    <div class="location-strip__icon">
+      <svg width="24" height="30" viewBox="0 0 24 30" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <path
+          d="M12 0C7.03 0 3 4.03 3 9C3 15.75 12 27 12 27C12 27 21 15.75 21 9C21 4.03 16.97 0 12 0ZM12 12C10.34 12 9 10.66 9 9C9 7.34 10.34 6 12 6C13.66 6 15 7.34 15 9C15 10.66 13.66 12 12 12Z"
+          fill="currentColor" />
+      </svg>
+    </div>
+    <div class="location-strip__text">
+      <strong>Sastrería Manuel Fernández</strong>
+      Calle Serrano, 42 · 28001 Madrid · Metro Serrano (Línea 4) · Parking en Calle Claudio Coello
+    </div>
+  </div>
+
+  <!-- =========================================================
+       FOOTER
+  ========================================================= -->
+  <footer class="footer">
+    <div class="footer__inner">
+      <div class="footer__brand">
+        <div class="footer__logo">
+          Manuel Fernández
+          <span>Sastrería · Desde 1978</span>
+        </div>
+        <p class="footer__tagline">
+          Artesanía bespoke en el corazón de Madrid.
+          Porque la excelencia no admite atajos.
+        </p>
+      </div>
+
+      <div>
+        <p class="footer__col-title">Navegación</p>
+        <ul class="footer__links">
+          <li><a href="index.html" class="footer__link">Inicio</a></li>
+          <li><a href="servicios.html" class="footer__link">Servicios</a></li>
+          <li><a href="historia.html" class="footer__link">Historia</a></li>
+          <li><a href="contacto.html" class="footer__link">Contacto</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <p class="footer__col-title">Servicios</p>
+        <ul class="footer__links">
+          <li><a href="servicios.html" class="footer__link">Traje a Medida</a></li>
+          <li><a href="servicios.html" class="footer__link">Traje de Novio</a></li>
+          <li><a href="servicios.html" class="footer__link">Camisa a Medida</a></li>
+          <li><a href="servicios.html" class="footer__link">Alteraciones</a></li>
+          <li><a href="servicios.html" class="footer__link">Corporativo</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <p class="footer__col-title">Contacto</p>
+        <address class="footer__address">
+          Calle Serrano, 42<br />
+          28001 Madrid<br />
+          <br />
+          +34 91 555 0178<br />
+          info@manuelfernandez.es<br />
+          <br />
+          Lun–Vie · 10h–19h<br />
+          Sábados · 10h–14h
+        </address>
+      </div>
+    </div>
+
+    <div class="footer__bottom">
+      <p class="footer__copy">© 2026 Sastrería Manuel Fernández · Madrid</p>
+      <nav class="footer__legal" aria-label="Legal">
+        <a href="#" class="footer__legal-link">Política de Privacidad</a>
+        <a href="#" class="footer__legal-link">Aviso Legal</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script src="main.js"></script>
+  <script>
+    // Set date input minimum to today
+    document.getElementById('fecha').min = new Date().toISOString().split('T')[0];
+  </script>
+</body>
+
+</html>

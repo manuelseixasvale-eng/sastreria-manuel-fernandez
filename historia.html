@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="La historia de Sastrería Manuel Fernández — Cuatro décadas de artesanía bespoke en Madrid, desde 1978." />
+  <title>Historia — Sastrería Manuel Fernández</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400;1,600&family=Raleway:wght@200;300;400&family=JetBrains+Mono:wght@300;400&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- =========================================================
+       NAVIGATION
+  ========================================================= -->
+  <nav class="nav load-hidden" data-load-delay="0">
+    <a href="index.html" class="nav__logo">
+      Manuel Fernández
+      <span>Sastrería · Madrid</span>
+    </a>
+
+    <div class="nav__links">
+      <a href="index.html" class="nav__link">Inicio</a>
+      <a href="servicios.html" class="nav__link">Servicios</a>
+      <a href="historia.html" class="nav__link">Historia</a>
+      <a href="contacto.html" class="nav__cta"><span>Reservar</span></a>
+    </div>
+
+    <button class="nav__hamburger" aria-label="Abrir menú" type="button">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+  </nav>
+
+  <!-- =========================================================
+       PAGE HERO — Typographic, no photo
+  ========================================================= -->
+  <section class="hist-hero">
+    <div class="hist-hero__grain" aria-hidden="true">
+      <svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%">
+        <filter id="hist-grain-f">
+          <feTurbulence type="fractalNoise" baseFrequency="0.68" numOctaves="4" stitchTiles="stitch"/>
+          <feColorMatrix type="saturate" values="0"/>
+        </filter>
+        <rect width="100%" height="100%" filter="url(#hist-grain-f)" opacity="0.06"/>
+      </svg>
+    </div>
+    <span class="hist-hero__year-ghost" aria-hidden="true">1978</span>
+    <div class="hist-hero__content">
+      <div class="page-hero__text-block">
+        <span class="page-hero__eyebrow">Nuestra Historia</span>
+        <div class="page-hero__hero-rule" aria-hidden="true"></div>
+        <h1 class="page-hero__title page-hero__title--split">
+          <span class="ph-line-light">Desde 1978,</span>
+          <span class="ph-line-bold">una promesa</span>
+        </h1>
+      </div>
+      <span class="hist-hero__corner-stat" aria-hidden="true">Est. 1978 · Madrid</span>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       FOUNDER STORY
+  ========================================================= -->
+  <section class="story-split--photo section--navy-deep">
+    <div class="story-split__photo story-split__photo--portrait photo-reveal">
+      <img src="photos/craft-marking2.png" alt="Maestro sastre marcando tejido con tiza" loading="lazy">
+    </div>
+    <div class="story-split__content story-split__content--accented">
+      <p class="label label--gold label--mb-md reveal">El origen</p>
+      <h2 class="story-statement reveal">
+        Un joven sastre con las manos<br/>de su maestro y la visión<br/>
+        de lo que debía ser.
+      </h2>
+      <p class="body-text body-text--story reveal mt-md mb-md">
+        Manuel Fernández abrió su primera sastrería en la calle Serrano en
+        el otoño de 1978. Tenía veintiocho años, tres años de aprendizaje
+        en Londres bajo la tutela de un maestro sastre de Savile Row, y la
+        convicción de que Madrid merecía una sastrería de altura.
+      </p>
+      <p class="body-text body-text--story reveal mb-md">
+        Comenzó con un local de cuarenta metros cuadrados, una máquina
+        de coser Singer y la promesa de que cada traje que saliera de sus
+        manos llevaría consigo todo su conocimiento y todo su cuidado.
+        Los primeros clientes eran abogados y médicos del barrio.
+        Hoy sus hijos siguen viniendo.
+      </p>
+      <p class="body-text body-text--story reveal">
+        Cuatro décadas después, la sastrería ha crecido pero no ha cambiado.
+        Seguimos creyendo que la relación entre un sastre y su cliente
+        es una de las más íntimas y duraderas que existen.
+        Confianza construida prenda a prenda, año tras año.
+      </p>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       MILESTONES / EDITORIAL TIMELINE
+  ========================================================= -->
+  <section class="tl-section">
+    <span class="tl-ghost" aria-hidden="true">1978</span>
+
+    <div class="tl-header">
+      <p class="label label--gold reveal">Cuatro décadas</p>
+      <h2 class="tl-header__title reveal">
+        Una historia construida<br/><em>prenda a prenda</em>
+      </h2>
+    </div>
+
+    <div class="tl-list" data-stagger>
+
+      <div class="tl-item reveal">
+        <p class="tl-item__year">1978</p>
+        <div class="tl-item__rule" aria-hidden="true"></div>
+        <div class="tl-item__body">
+          <p class="tl-item__event">Apertura del primer local en Calle Serrano, Madrid</p>
+        </div>
+      </div>
+
+      <div class="tl-item reveal">
+        <p class="tl-item__year">1990</p>
+        <div class="tl-item__rule" aria-hidden="true"></div>
+        <div class="tl-item__body">
+          <p class="tl-item__event">Ampliación del taller. Incorporación de tejidos de Loro Piana</p>
+        </div>
+      </div>
+
+      <div class="tl-item reveal">
+        <p class="tl-item__year">2005</p>
+        <div class="tl-item__rule" aria-hidden="true"></div>
+        <div class="tl-item__body">
+          <p class="tl-item__event">Premio al Mejor Artesano de Madrid. Segunda generación al frente</p>
+        </div>
+      </div>
+
+      <div class="tl-item reveal">
+        <p class="tl-item__year">2018</p>
+        <div class="tl-item__rule" aria-hidden="true"></div>
+        <div class="tl-item__body">
+          <p class="tl-item__event">Apertura del showroom privado para clientes corporativos</p>
+        </div>
+      </div>
+
+      <div class="tl-item reveal">
+        <p class="tl-item__year">2024</p>
+        <div class="tl-item__rule" aria-hidden="true"></div>
+        <div class="tl-item__body">
+          <p class="tl-item__event">46 años. Más de dos mil trajes. Una sola promesa: la perfección</p>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- =========================================================
+       PHOTO TRIO — Craft · Garment · Occasion
+  ========================================================= -->
+  <div class="photo-trio">
+
+    <figure class="photo-trio__cell photo-trio__cell--left photo-reveal">
+      <img src="photos/garment-tweed.png" alt="Tejido tweed artesanal" loading="lazy">
+      <figcaption class="photo-trio__caption">
+        <span class="photo-trio__cap-num">I</span>
+        <span class="photo-trio__cap-text">El tejido</span>
+      </figcaption>
+    </figure>
+
+    <figure class="photo-trio__cell photo-trio__cell--center photo-reveal">
+      <img src="photos/craft-seamstress.png" alt="Costurera trabajando en el atelier" loading="lazy">
+      <figcaption class="photo-trio__caption">
+        <span class="photo-trio__cap-num">II</span>
+        <span class="photo-trio__cap-text">El oficio</span>
+      </figcaption>
+    </figure>
+
+    <figure class="photo-trio__cell photo-trio__cell--right photo-reveal">
+      <img src="photos/wedding-beach.png" alt="Traje de novio en boda frente al mar" loading="lazy">
+      <figcaption class="photo-trio__caption">
+        <span class="photo-trio__cap-num">III</span>
+        <span class="photo-trio__cap-text">La ocasión</span>
+      </figcaption>
+    </figure>
+
+  </div>
+
+  <!-- =========================================================
+       VALUES
+  ========================================================= -->
+  <section class="values-photo-section section">
+    <img src="photos/garment-velvet.png" alt="Blazer de terciopelo oscuro" class="values-photo-section__photo" loading="lazy">
+    <div class="values-photo-section__overlay"></div>
+    <div class="values-photo-section__content">
+      <div class="section__inner">
+        <div class="section__header">
+          <p class="label label--gold reveal">Nuestros principios</p>
+          <h2 class="heading reveal">
+            Lo que nos define
+          </h2>
+        </div>
+
+        <div class="values-list">
+
+          <div class="value-item reveal">
+            <div class="value-item__word">Precisión</div>
+            <div>
+              <div class="gold-rule"></div>
+              <p class="value-item__desc">
+                No existen atajos en la sastrería bespoke. Cada medida, cada
+                costura, cada puntada ejecutada con la exactitud que su prenda
+                merece. La precisión no es un método, es un valor.
+              </p>
+            </div>
+          </div>
+
+          <div class="value-item reveal">
+            <div class="value-item__word">Tiempo</div>
+            <div>
+              <div class="gold-rule"></div>
+              <p class="value-item__desc">
+                Un traje a medida no puede apresurarse. Dedicamos el tiempo
+                necesario porque la excelencia lo requiere. Entre seis y diez
+                semanas desde la primera prueba hasta la entrega definitiva.
+              </p>
+            </div>
+          </div>
+
+          <div class="value-item reveal">
+            <div class="value-item__word">Legado</div>
+            <div>
+              <div class="gold-rule"></div>
+              <p class="value-item__desc">
+                Un traje bien hecho dura décadas. Muchos de nuestros clientes
+                nos traen las prendas de sus padres para restaurarlas o adaptarlas.
+                Esa continuidad es el mayor halago que podemos recibir.
+              </p>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       CRAFT STATEMENT
+  ========================================================= -->
+  <section class="craft-section reveal">
+    <blockquote class="craft-quote">
+      "La tradición no es preservar las cenizas,<br/>sino transmitir la llama."
+    </blockquote>
+    <p class="craft-attribution">Manuel Fernández · Maestro Sastre</p>
+  </section>
+
+  <!-- =========================================================
+       CTA
+  ========================================================= -->
+  <section class="hist-cta">
+    <div class="hist-cta__grain" aria-hidden="true">
+      <svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%">
+        <filter id="hist-cta-grain">
+          <feTurbulence type="fractalNoise" baseFrequency="0.72" numOctaves="4" stitchTiles="stitch"/>
+          <feColorMatrix type="saturate" values="0"/>
+        </filter>
+        <rect width="100%" height="100%" filter="url(#hist-cta-grain)" opacity="0.055"/>
+      </svg>
+    </div>
+    <div class="hist-cta__top-rule" aria-hidden="true"></div>
+    <div class="hist-cta__inner">
+      <div class="hist-cta__left reveal">
+        <span class="hist-cta__eyebrow">Forme parte de la historia</span>
+        <h2 class="hist-cta__heading">Su traje,<br>nuestro legado</h2>
+      </div>
+      <div class="hist-cta__right reveal">
+        <p class="hist-cta__sub">Cada prenda que creamos pasa a formar parte de una historia que ya tiene más de cuatro décadas.</p>
+        <a href="contacto.html" class="btn btn--gold"><span>Reservar Prueba</span></a>
+        <p class="hist-cta__address">Calle Serrano 42 · Madrid</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       FOOTER
+  ========================================================= -->
+  <footer class="footer">
+    <div class="footer__inner">
+      <div class="footer__brand">
+        <div class="footer__logo">
+          Manuel Fernández
+          <span>Sastrería · Desde 1978</span>
+        </div>
+        <p class="footer__tagline">
+          Artesanía bespoke en el corazón de Madrid.
+          Porque la excelencia no admite atajos.
+        </p>
+      </div>
+
+      <div>
+        <p class="footer__col-title">Navegación</p>
+        <ul class="footer__links">
+          <li><a href="index.html" class="footer__link">Inicio</a></li>
+          <li><a href="servicios.html" class="footer__link">Servicios</a></li>
+          <li><a href="historia.html" class="footer__link">Historia</a></li>
+          <li><a href="contacto.html" class="footer__link">Contacto</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <p class="footer__col-title">Servicios</p>
+        <ul class="footer__links">
+          <li><a href="servicios.html" class="footer__link">Traje a Medida</a></li>
+          <li><a href="servicios.html" class="footer__link">Traje de Novio</a></li>
+          <li><a href="servicios.html" class="footer__link">Camisa a Medida</a></li>
+          <li><a href="servicios.html" class="footer__link">Alteraciones</a></li>
+          <li><a href="servicios.html" class="footer__link">Corporativo</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <p class="footer__col-title">Contacto</p>
+        <address class="footer__address">
+          Calle Serrano, 42<br/>
+          28001 Madrid<br/>
+          <br/>
+          +34 91 555 0178<br/>
+          info@manuelfernandez.es<br/>
+          <br/>
+          Lun–Vie · 10h–19h<br/>
+          Sábados · 10h–14h
+        </address>
+      </div>
+    </div>
+
+    <div class="footer__bottom">
+      <p class="footer__copy">© 2026 Sastrería Manuel Fernández · Madrid</p>
+      <nav class="footer__legal" aria-label="Legal">
+        <a href="#" class="footer__legal-link">Política de Privacidad</a>
+        <a href="#" class="footer__legal-link">Aviso Legal</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script src="main.js"></script>
+</body>
+</html>

@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sastrería Manuel Fernández | Alta Costura Madrid desde 1978</title>
+  <meta name="description" content="Sastrería artesanal en Madrid desde 1978. Trajes a medida, trajes de novio, alteraciones y uniformes corporativos. Maestros sastres con más de cuatro décadas de tradición.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400;1,600&family=Raleway:wght@200;300;400&family=JetBrains+Mono:wght@300;400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- ══ NAV ══════════════════════════════════════════════ -->
+  <nav class="nav load-hidden" data-load-delay="0">
+    <a href="index.html" class="nav__logo">
+      Manuel Fernández
+      <span>Sastrería · Madrid</span>
+    </a>
+
+    <div class="nav__links">
+      <a href="index.html" class="nav__link">Inicio</a>
+      <a href="servicios.html" class="nav__link">Servicios</a>
+      <a href="historia.html" class="nav__link">Historia</a>
+      <a href="contacto.html" class="nav__cta"><span>Reservar</span></a>
+    </div>
+
+    <button class="nav__hamburger" aria-label="Abrir menú" type="button">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+
+  <!-- ══ HERO — SPLIT SCREEN ═══════════════════════════════ -->
+  <section class="hero-split">
+    <!-- Left panel: navy + editorial text -->
+    <div class="hero-split__left load-hidden" data-load-delay="0.3">
+      <div class="hero-editorial">
+        <span class="hero-editorial__label load-hidden" data-load-delay="0.5">Sastrería · Madrid · Est. 1978</span>
+
+        <div class="hero-editorial__rule load-hidden" data-load-delay="0.7" id="ruleTop"></div>
+
+        <span class="hero-editorial__name-light load-hidden" data-load-delay="0.85">Manuel</span>
+        <span class="hero-editorial__name-bold load-hidden" data-load-delay="1.0">Fernández</span>
+
+        <div class="hero-editorial__rule hero-editorial__rule--bottom load-hidden" data-load-delay="1.1" id="ruleBottom"></div>
+
+        <p class="hero-editorial__tagline load-hidden" data-load-delay="1.25">
+          Artesanía bespoke.<br>Cada prenda, una obra.
+        </p>
+
+        <a href="contacto.html" class="btn btn--gold hero-editorial__cta load-hidden" data-load-delay="1.4">
+          <span>Solicitar Cita</span>
+        </a>
+      </div>
+    </div>
+
+    <!-- Right panel: full-bleed photo -->
+    <div class="hero-split__right">
+      <img src="photos/hero-bg.png" alt="Maestro sastre en mesa de corte" loading="eager" fetchpriority="high" class="load-hidden" data-load-delay="0">
+      <div class="hero-split__overlay"></div>
+    </div>
+
+    <!-- Scroll indicator -->
+    <div class="hero-editorial__scroll load-hidden" data-load-delay="1.8">Scroll</div>
+  </section>
+
+  <!-- ══ IDENTITY STATEMENT ════════════════════════════════ -->
+  <section class="identity-statement">
+    <span class="identity-statement__ghost" aria-hidden="true">1978</span>
+
+    <!-- Left: editorial text panel -->
+    <div class="identity-statement__left reveal">
+      <span class="identity-statement__label">Sastrería · Madrid · Est. 1978</span>
+      <div class="identity-statement__rule"></div>
+      <h2 class="identity-statement__headline">
+        <em class="ids-line-light">Cuatro décadas</em>
+        <strong class="ids-line-bold">de artesanía</strong>
+        <span class="ids-line-gold">bespoke.</span>
+      </h2>
+      <div class="identity-statement__rule"></div>
+      <p class="identity-statement__body">Desde nuestro primer traje en Calle Serrano, cada prenda lleva consigo todo nuestro conocimiento y cuidado.</p>
+      <div class="identity-statement__stats">
+        <div class="identity-statement__stat">
+          <span class="ids-stat-val">2.000+</span>
+          <span class="ids-stat-key">Trajes</span>
+        </div>
+        <div class="ids-stat-sep"></div>
+        <div class="identity-statement__stat">
+          <span class="ids-stat-val">46</span>
+          <span class="ids-stat-key">Años</span>
+        </div>
+        <div class="ids-stat-sep"></div>
+        <div class="identity-statement__stat">
+          <span class="ids-stat-val">1ª</span>
+          <span class="ids-stat-key">Consulta libre</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Right: cinematic photo -->
+    <div class="identity-statement__right photo-reveal">
+      <img src="photos/storefront.png" alt="Fachada de la sastrería Manuel Fernández en Madrid" loading="lazy">
+      <div class="identity-statement__photo-vignette"></div>
+    </div>
+  </section>
+
+  <!-- ══ MARQUEE STRIP ══════════════════════════════════════ -->
+  <div class="marquee-strip" aria-hidden="true">
+    <div class="marquee-track">
+      <span class="marquee-item">Trajes a Medida</span>
+      <span class="marquee-item marquee-item--dot">·</span>
+      <span class="marquee-item">Alta Costura</span>
+      <span class="marquee-item marquee-item--dot">·</span>
+      <span class="marquee-item">Artesanía Española</span>
+      <span class="marquee-item marquee-item--dot">·</span>
+      <span class="marquee-item">Desde 1978</span>
+      <span class="marquee-item marquee-item--dot">·</span>
+      <span class="marquee-item">Bespoke Tailoring</span>
+      <span class="marquee-item marquee-item--dot">·</span>
+      <span class="marquee-item">Madrid</span>
+      <span class="marquee-item marquee-item--dot">·</span>
+      <span class="marquee-item">Trajes a Medida</span>
+      <span class="marquee-item marquee-item--dot">·</span>
+      <span class="marquee-item">Alta Costura</span>
+      <span class="marquee-item marquee-item--dot">·</span>
+      <span class="marquee-item">Artesanía Española</span>
+      <span class="marquee-item marquee-item--dot">·</span>
+      <span class="marquee-item">Desde 1978</span>
+      <span class="marquee-item marquee-item--dot">·</span>
+      <span class="marquee-item">Bespoke Tailoring</span>
+      <span class="marquee-item marquee-item--dot">·</span>
+      <span class="marquee-item">Madrid</span>
+      <span class="marquee-item marquee-item--dot">·</span>
+    </div>
+  </div>
+
+  <!-- ══ EDITORIAL MOSAIC ═══════════════════════════════════ -->
+  <section class="editorial-mosaic-section">
+    <span class="editorial-mosaic__ghost" aria-hidden="true">MF</span>
+
+    <div class="editorial-mosaic">
+
+      <!-- Col 1, rows 1–2: main tall photo -->
+      <figure class="emc-main photo-reveal">
+        <img src="photos/garment-lining.png" alt="Americana con forro artesanal" loading="lazy">
+        <figcaption class="emc-label">
+          <span class="emc-label__num">I</span>
+          <span class="emc-label__text">Forro Artesanal</span>
+        </figcaption>
+      </figure>
+
+      <!-- Col 2, row 1: seam detail -->
+      <figure class="emc-b photo-reveal">
+        <img src="photos/detail-seam.png" alt="Costura a mano en tejido crema" loading="lazy">
+        <figcaption class="emc-label">
+          <span class="emc-label__num">II</span>
+          <span class="emc-label__text">Costura a Mano</span>
+        </figcaption>
+      </figure>
+
+      <!-- Col 3, row 1: fabric texture -->
+      <figure class="emc-c photo-reveal">
+        <img src="photos/detail-fabric.png" alt="Tejido de lana premium" loading="lazy">
+        <figcaption class="emc-label">
+          <span class="emc-label__num">III</span>
+          <span class="emc-label__text">Tejido Premium</span>
+        </figcaption>
+      </figure>
+
+      <!-- Cols 2–3, row 2: editorial text cell -->
+      <div class="emc-text reveal">
+        <div class="emc-text__inner">
+          <span class="emc-text__eyebrow">Artesanía · Madrid</span>
+          <div class="emc-text__divider"></div>
+          <blockquote class="emc-text__quote">
+            Cada puntada<br><em>cuenta una historia</em>
+          </blockquote>
+          <a href="servicios.html" class="emc-text__cta">Ver nuestros servicios →</a>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ══ SERVICES WITH PHOTOS ═══════════════════════════════ -->
+  <section class="services-photo-section">
+    <div class="services-photo-section__header">
+      <span class="section-eyebrow">Nuestros Servicios</span>
+      <h2 class="section-title">La Excelencia en Cada Prenda</h2>
+    </div>
+
+    <!-- Row 1: Traje a Medida — photo left -->
+    <div class="service-row photo-reveal">
+      <div class="service-row__photo">
+        <img src="photos/garment-plaid.png" alt="Blazer de cuadros azul y dorado" loading="lazy">
+      </div>
+      <div class="service-row__content">
+        <span class="service-row__number">01 · Signature</span>
+        <h3 class="service-row__title">Traje a Medida</h3>
+        <p class="service-row__desc">Un traje hecho únicamente para usted. Cada patrón trazado a mano, cada tejido elegido con su cuerpo y estilo en mente. El resultado: una prenda que le pertenece en cuerpo y alma.</p>
+        <a href="servicios.html" class="service-row__link">Descubrir más</a>
+      </div>
+    </div>
+
+    <!-- Row 2: Traje de Novio — photo right (reversed) -->
+    <div class="service-row service-row--reverse photo-reveal">
+      <div class="service-row__photo">
+        <img src="photos/wedding-rome.png" alt="Pareja de bodas en ruinas romanas" loading="lazy">
+      </div>
+      <div class="service-row__content">
+        <span class="service-row__number">02 · Nupcial</span>
+        <h3 class="service-row__title">Traje de Novio</h3>
+        <p class="service-row__desc">El día más importante merece el traje más especial. Creamos el traje de sus sueños con la misma devoción con que construimos nuestra reputación durante cuarenta años.</p>
+        <a href="servicios.html" class="service-row__link">Descubrir más</a>
+      </div>
+    </div>
+
+    <!-- Row 3: Alteraciones — photo left -->
+    <div class="service-row photo-reveal">
+      <div class="service-row__photo">
+        <img src="photos/craft-fitting.png" alt="Maestro sastre ajustando un chaleco" loading="lazy">
+      </div>
+      <div class="service-row__content">
+        <span class="service-row__number">03 · Precisión</span>
+        <h3 class="service-row__title">Alteraciones</h3>
+        <p class="service-row__desc">Transformamos prendas existentes con la misma exigencia que aplicamos a las creaciones propias. Porque un buen traje siempre merece una segunda oportunidad.</p>
+        <a href="servicios.html" class="service-row__link">Descubrir más</a>
+      </div>
+    </div>
+
+    <!-- Row 4: Corporativo — photo right (reversed) -->
+    <div class="service-row service-row--reverse photo-reveal">
+      <div class="service-row__photo">
+        <img src="photos/hero-portrait.png" alt="Propietario en traje de tres piezas" loading="lazy">
+      </div>
+      <div class="service-row__content">
+        <span class="service-row__number">04 · Corporativo</span>
+        <h3 class="service-row__title">Uniformes Corporativos</h3>
+        <p class="service-row__desc">La imagen de su empresa reflejada en cada fibra. Diseñamos y confeccionamos uniformes que proyectan excelencia y distinción para equipos de cualquier tamaño.</p>
+        <a href="servicios.html" class="service-row__link">Descubrir más</a>
+      </div>
+    </div>
+
+    <div class="services-photo-section__footer">
+      <a href="servicios.html" class="btn btn--outline"><span>Ver todos los servicios →</span></a>
+    </div>
+  </section>
+
+  <!-- ══ CRAFT PULL QUOTE ══════════════════════════════════ -->
+  <section class="pull-quote photo-bg-section">
+    <img src="photos/garment-velvet.png" alt="Blazer de terciopelo oscuro con escudo MF" class="photo-bg-section__photo" loading="lazy">
+    <div class="photo-bg-section__overlay photo-bg-section__overlay--medium"></div>
+    <div class="photo-bg-section__content">
+      <blockquote class="pull-quote__text">
+        <span class="pull-quote__mark">&ldquo;</span>
+        Un traje bien hecho no envejece.<br>
+        <em>Evoluciona con quien lo lleva.</em>
+        <span class="pull-quote__mark">&rdquo;</span>
+      </blockquote>
+      <cite class="pull-quote__author">— Manuel Fernández, Maestro Sastre</cite>
+    </div>
+  </section>
+
+  <!-- ══ PROCESS PHOTO STRIP ═══════════════════════════════ -->
+  <section class="process-strip-section">
+    <div class="process-strip-section__header">
+      <span class="section-eyebrow">El Proceso</span>
+      <h2 class="section-title">Del Tejido al Traje</h2>
+    </div>
+
+    <div class="process-strip">
+      <div class="process-strip__item photo-reveal">
+        <img src="photos/atelier-wide.png" alt="Showroom de la sastrería" class="process-strip__photo" loading="lazy">
+        <div class="process-strip__overlay"></div>
+        <div class="process-strip__content">
+          <span class="process-strip__num">01</span>
+          <span class="process-strip__step">Consulta</span>
+          <span class="process-strip__detail">Definimos su estilo,<br>tejido y ocasión</span>
+        </div>
+      </div>
+
+      <div class="process-strip__item photo-reveal">
+        <img src="photos/craft-marking.png" alt="Sastre marcando tejido" class="process-strip__photo" loading="lazy">
+        <div class="process-strip__overlay"></div>
+        <div class="process-strip__content">
+          <span class="process-strip__num">02</span>
+          <span class="process-strip__step">Medidas</span>
+          <span class="process-strip__detail">Más de 30 medidas<br>tomadas a mano</span>
+        </div>
+      </div>
+
+      <div class="process-strip__item photo-reveal">
+        <img src="photos/craft-fitting.png" alt="Prueba del traje" class="process-strip__photo" loading="lazy">
+        <div class="process-strip__overlay"></div>
+        <div class="process-strip__content">
+          <span class="process-strip__num">03</span>
+          <span class="process-strip__step">Confección</span>
+          <span class="process-strip__detail">Costura artesanal,<br>puntada a puntada</span>
+        </div>
+      </div>
+
+      <div class="process-strip__item photo-reveal">
+        <img src="photos/hero-portrait.png" alt="Cliente con el traje terminado" class="process-strip__photo" loading="lazy">
+        <div class="process-strip__overlay"></div>
+        <div class="process-strip__content">
+          <span class="process-strip__num">04</span>
+          <span class="process-strip__step">Entrega</span>
+          <span class="process-strip__detail">Su traje perfecto,<br>listo para brillar</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ TESTIMONIAL ════════════════════════════════════════ -->
+  <section class="testimonial-section">
+    <div class="testimonial-section__inner">
+      <span class="section-eyebrow">Testimonios</span>
+      <blockquote class="testimonial__quote">
+        "Llevo veinte años visitando a Manuel. Cada vez que entro por esa puerta, sé que saldré con algo único. No es solo un traje — es una declaración."
+      </blockquote>
+      <cite class="testimonial__author">
+        <span class="testimonial__name">Alejandro R.</span>
+        <span class="testimonial__role">Director General, Madrid</span>
+      </cite>
+    </div>
+  </section>
+
+  <!-- ══ CTA ════════════════════════════════════════════════ -->
+  <section class="cta-section photo-bg-section cta-section--fullphoto">
+    <img src="photos/atelier-wide.png" alt="Interior del atelier" class="photo-bg-section__photo" loading="lazy">
+    <div class="photo-bg-section__overlay photo-bg-section__overlay--dark"></div>
+    <div class="photo-bg-section__content cta-section__inner">
+      <span class="section-eyebrow">Reserva su Visita</span>
+      <h2 class="cta-section__title">Comience su Traje Hoy</h2>
+      <p class="cta-section__subtitle">Visítenos en el corazón de Madrid y descubra la diferencia artesanal.</p>
+      <a href="contacto.html" class="btn btn--gold"><span>Solicitar Cita</span></a>
+    </div>
+  </section>
+
+  <!-- ══ FOOTER ═════════════════════════════════════════════ -->
+  <footer class="footer">
+    <div class="footer__inner">
+      <div class="footer__brand">
+        <div class="footer__logo">
+          Manuel Fernández
+          <span>Sastrería · Desde 1978</span>
+        </div>
+        <p class="footer__tagline">
+          Artesanía bespoke en el corazón de Madrid.
+          Porque la excelencia no admite atajos.
+        </p>
+      </div>
+
+      <div>
+        <p class="footer__col-title">Servicios</p>
+        <ul class="footer__links">
+          <li><a href="servicios.html" class="footer__link">Traje a Medida</a></li>
+          <li><a href="servicios.html" class="footer__link">Traje de Novio</a></li>
+          <li><a href="servicios.html" class="footer__link">Camisa a Medida</a></li>
+          <li><a href="servicios.html" class="footer__link">Alteraciones</a></li>
+          <li><a href="servicios.html" class="footer__link">Corporativo</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <p class="footer__col-title">Navegación</p>
+        <ul class="footer__links">
+          <li><a href="index.html" class="footer__link">Inicio</a></li>
+          <li><a href="servicios.html" class="footer__link">Servicios</a></li>
+          <li><a href="historia.html" class="footer__link">Historia</a></li>
+          <li><a href="contacto.html" class="footer__link">Contacto</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <p class="footer__col-title">Contacto</p>
+        <address class="footer__address">
+          Calle Serrano, 42<br>
+          28001 Madrid<br>
+          <br>
+          +34 91 555 0178<br>
+          info@manuelfernandez.es<br>
+          <br>
+          Lun–Vie · 10h–19h<br>
+          Sábados · 10h–14h
+        </address>
+      </div>
+    </div>
+    <div class="footer__bottom">
+      <p class="footer__copy">© 2026 Sastrería Manuel Fernández · Madrid</p>
+      <nav class="footer__legal" aria-label="Legal">
+        <a href="#" class="footer__legal-link">Política de Privacidad</a>
+        <a href="#" class="footer__legal-link">Aviso Legal</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script src="main.js"></script>
+</body>
+</html>
