@@ -1,27 +1,754 @@
 <!DOCTYPE html>
 <html lang="es">
-
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description"
-    content="Reserve su cita en Sastrería Manuel Fernández — Madrid. Primera consulta sin cargo. Trajes a medida desde 1978." />
-  <title>Contacto y Reservas — Sastrería Manuel Fernández</title>
+  <meta name="description" content="Reserve su cita en Sastrería Manuel Fernández — Madrid. Primera consulta sin cargo. Trajes a medida desde 1978." />
+  <title>Reservar Cita — Sastrería Manuel Fernández</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link
-    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400;1,600&family=Raleway:wght@200;300;400&family=JetBrains+Mono:wght@300;400&display=swap"
-    rel="stylesheet" />
-
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;0,800;1,300;1,400;1,600;1,700&family=Raleway:wght@200;300;400&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
+
+  <style>
+    /* ═══════════════════════════════════════════════════════
+       RESERVAR PAGE — PAGE-SPECIFIC STYLES
+       Quiet luxury. Every element earns its space.
+    ═══════════════════════════════════════════════════════ */
+
+    /* ── Hero: pure typographic moment ── */
+    .reservar-hero {
+      min-height: 100svh;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 0 clamp(2rem, 9vw, 9rem);
+      padding-bottom: clamp(4rem, 9vh, 7rem);
+      position: relative;
+      overflow: hidden;
+      background: var(--navy-deep);
+    }
+
+    /* Atmospheric grain + radial glow */
+    .reservar-hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 90% 70% at 80% 20%, rgba(201,168,76,0.05) 0%, transparent 55%),
+        radial-gradient(ellipse 60% 90% at 0% 100%, rgba(17,24,39,0.9) 0%, transparent 65%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .reservar-hero::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      opacity: 0.03;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)'/%3E%3C/svg%3E");
+      background-size: 300px 300px;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .reservar-hero > * { position: relative; z-index: 1; }
+
+    .reservar-hero__eyebrow {
+      font-family: 'Raleway', Arial, sans-serif;
+      font-weight: 200;
+      font-size: clamp(0.58rem, 1.1vw, 0.72rem);
+      letter-spacing: 0.38em;
+      text-transform: uppercase;
+      color: var(--gold-start);
+      display: block;
+      margin-bottom: clamp(1.5rem, 3vh, 2.5rem);
+      opacity: 0;
+      transform: translateY(16px);
+      transition: opacity 0.9s var(--ease-out-expo) 0.35s, transform 0.9s var(--ease-out-expo) 0.35s;
+    }
+
+    .reservar-hero__eyebrow.vis { opacity: 1; transform: none; }
+
+    .reservar-hero__rule {
+      width: 0;
+      height: 1px;
+      background: var(--gold-gradient-h);
+      margin-bottom: clamp(2rem, 4vh, 3.5rem);
+      transition: width 1.4s var(--ease-out-expo) 0.55s;
+    }
+
+    .reservar-hero__rule.vis { width: clamp(70px, 14vw, 140px); }
+
+    .reservar-hero__title {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-weight: 800;
+      font-size: clamp(5.5rem, 20vw, 18rem);
+      line-height: 0.80;
+      letter-spacing: -0.03em;
+      color: var(--cream);
+      font-feature-settings: 'kern' 1;
+      text-rendering: optimizeLegibility;
+      margin-bottom: clamp(2rem, 4vh, 3rem);
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 1s var(--ease-out-expo) 0.65s, transform 1s var(--ease-out-expo) 0.65s;
+    }
+
+    .reservar-hero__title.vis { opacity: 1; transform: none; }
+
+    .reservar-hero__title em {
+      display: block;
+      font-style: italic;
+      font-weight: 300;
+      color: var(--text-on-dark);
+      font-size: 0.72em;
+      letter-spacing: -0.01em;
+    }
+
+    .reservar-hero__sub {
+      font-family: 'Raleway', Arial, sans-serif;
+      font-weight: 200;
+      font-size: clamp(0.65rem, 1.3vw, 0.82rem);
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      opacity: 0;
+      transition: opacity 0.9s ease 1.05s;
+    }
+
+    .reservar-hero__sub.vis { opacity: 1; }
+
+    /* Scroll indicator — right-bottom */
+    .reservar-hero__scroll {
+      position: absolute;
+      right: clamp(2rem, 9vw, 9rem);
+      bottom: clamp(4rem, 9vh, 7rem);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.8rem;
+      cursor: pointer;
+      z-index: 2;
+      opacity: 0;
+      transition: opacity 0.8s ease 1.3s;
+    }
+
+    .reservar-hero__scroll.vis { opacity: 1; }
+
+    .reservar-hero__scroll-line {
+      width: 1px;
+      height: 52px;
+      background: linear-gradient(to bottom, var(--gold-start), transparent);
+      animation: scrollPulse 2.2s ease-in-out infinite;
+    }
+
+    @keyframes scrollPulse {
+      0%, 100% { opacity: 0.25; transform: scaleY(1) translateY(0); }
+      50%       { opacity: 1;    transform: scaleY(0.5) translateY(8px); }
+    }
+
+    .reservar-hero__scroll-label {
+      font-family: 'Raleway', Arial, sans-serif;
+      font-weight: 200;
+      font-size: 0.58rem;
+      letter-spacing: 0.32em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      writing-mode: vertical-rl;
+      transform: rotate(180deg);
+    }
+
+    /* ── Body wrapper ── */
+    .reservar-body {
+      background: var(--navy-mid);
+      position: relative;
+    }
+
+    .reservar-body::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 1px;
+      background: linear-gradient(to right, transparent 0%, var(--gold-start) 40%, transparent 100%);
+    }
+
+    /* Two-column grid */
+    .reservar-inner {
+      display: grid;
+      grid-template-columns: 38fr 62fr;
+      max-width: var(--max-wide);
+      margin: 0 auto;
+      min-height: 100vh;
+    }
+
+    /* ── LEFT: sticky contact details ── */
+    .reservar-details {
+      padding: clamp(4rem, 7vw, 7rem) clamp(2.5rem, 5vw, 5rem);
+      border-right: 1px solid var(--border-subtle);
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+      position: sticky;
+      top: var(--nav-height);
+      align-self: start;
+      max-height: calc(100vh - var(--nav-height));
+      overflow-y: auto;
+      scrollbar-width: none;
+    }
+
+    .reservar-details::-webkit-scrollbar { display: none; }
+
+    .reservar-details__block {
+      padding: clamp(1.8rem, 3vw, 2.5rem) 0;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .reservar-details__block:first-child { padding-top: 0; }
+    .reservar-details__block:last-child { border-bottom: none; padding-bottom: 0; }
+
+    .reservar-details__label {
+      font-family: 'Raleway', Arial, sans-serif;
+      font-weight: 200;
+      font-size: 0.6rem;
+      letter-spacing: 0.35em;
+      text-transform: uppercase;
+      color: var(--gold-start);
+      display: block;
+      margin-bottom: 0.7rem;
+    }
+
+    .reservar-details__value {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-weight: 300;
+      font-size: clamp(0.95rem, 1.5vw, 1.08rem);
+      line-height: 1.85;
+      color: var(--cream);
+    }
+
+    .reservar-details__value a {
+      transition: color 0.3s ease;
+      border-bottom: 1px solid transparent;
+    }
+
+    .reservar-details__value a:hover {
+      color: var(--gold-start);
+      border-bottom-color: rgba(201,168,76,0.4);
+    }
+
+    .reservar-details__horario-name {
+      display: block;
+      font-family: 'Raleway', Arial, sans-serif;
+      font-weight: 200;
+      font-size: 0.62rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 0.2rem;
+    }
+
+    .reservar-details__horario-value {
+      display: block;
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-weight: 300;
+      font-size: clamp(0.95rem, 1.4vw, 1.05rem);
+      color: var(--cream);
+      line-height: 1.7;
+    }
+
+    .reservar-details__horario + .reservar-details__horario {
+      margin-top: 1.2rem;
+    }
+
+    .reservar-details__quote {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-style: italic;
+      font-weight: 300;
+      font-size: clamp(1rem, 1.6vw, 1.15rem);
+      line-height: 1.65;
+      color: var(--gold-start);
+      opacity: 0.65;
+    }
+
+    /* ── RIGHT: form panel ── */
+    .reservar-form-wrap {
+      padding: clamp(4rem, 7vw, 7rem) clamp(3rem, 6vw, 7rem);
+    }
+
+    .reservar-form-wrap__heading {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-weight: 700;
+      font-size: clamp(2.2rem, 5vw, 4rem);
+      line-height: 0.9;
+      letter-spacing: -0.025em;
+      color: var(--cream);
+      margin-bottom: 0.8rem;
+      font-feature-settings: 'kern' 1;
+    }
+
+    .reservar-form-wrap__sub {
+      font-family: 'Raleway', Arial, sans-serif;
+      font-weight: 200;
+      font-size: 0.68rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: clamp(3rem, 5vw, 4.5rem);
+    }
+
+    /* Borderline form — inputs as typographic fields */
+    .reservar-form {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .reservar-form__row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0 clamp(1.5rem, 3.5vw, 3.5rem);
+    }
+
+    .reservar-form__field {
+      position: relative;
+      padding: clamp(1.2rem, 2vw, 1.6rem) 0;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    /* Gold underline on focus — grows from left */
+    .reservar-form__field::after {
+      content: '';
+      position: absolute;
+      bottom: -1px;
+      left: 0;
+      width: 0;
+      height: 1px;
+      background: var(--gold-gradient-h);
+      transition: width 0.5s var(--ease-out-expo);
+    }
+
+    .reservar-form__field:focus-within::after { width: 100%; }
+
+    .reservar-form__label {
+      display: block;
+      font-family: 'Raleway', Arial, sans-serif;
+      font-weight: 200;
+      font-size: 0.58rem;
+      letter-spacing: 0.32em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 0.55rem;
+      transition: color 0.3s ease;
+    }
+
+    .reservar-form__field:focus-within .reservar-form__label {
+      color: var(--gold-start);
+    }
+
+    .reservar-form__input,
+    .reservar-form__select,
+    .reservar-form__textarea {
+      width: 100%;
+      background: transparent;
+      border: none;
+      outline: none;
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-weight: 300;
+      font-size: clamp(1rem, 1.7vw, 1.1rem);
+      color: var(--cream);
+      padding: 0;
+      letter-spacing: 0.02em;
+      line-height: 1.5;
+    }
+
+    .reservar-form__input::placeholder,
+    .reservar-form__textarea::placeholder {
+      color: rgba(248, 244, 236, 0.18);
+      font-style: italic;
+    }
+
+    .reservar-form__select {
+      cursor: pointer;
+    }
+
+    .reservar-form__select option {
+      background: var(--navy-mid);
+      color: var(--cream);
+    }
+
+    .reservar-form__select-wrap {
+      position: relative;
+    }
+
+    .reservar-form__select-wrap::after {
+      content: '↓';
+      position: absolute;
+      right: 0;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--gold-start);
+      font-size: 0.8rem;
+      pointer-events: none;
+      opacity: 0.7;
+    }
+
+    .reservar-form__textarea {
+      resize: none;
+      line-height: 1.75;
+    }
+
+    /* Date input */
+    input[type="date"]::-webkit-calendar-picker-indicator {
+      filter: invert(0.6);
+      opacity: 0.4;
+      cursor: pointer;
+    }
+
+    input[type="date"]::-webkit-calendar-picker-indicator:hover {
+      opacity: 0.8;
+    }
+
+    /* Submit row */
+    .reservar-form__submit {
+      margin-top: clamp(2.5rem, 5vw, 4rem);
+      display: flex;
+      align-items: center;
+      gap: 2.5rem;
+      flex-wrap: wrap;
+    }
+
+    /* Wipe-fill gold button */
+    .reservar-form__btn {
+      font-family: 'Raleway', Arial, sans-serif;
+      font-weight: 300;
+      font-size: 0.63rem;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      padding: 18px 52px;
+      background: transparent;
+      border: 1px solid var(--gold-start);
+      color: var(--gold-start);
+      cursor: pointer;
+      position: relative;
+      overflow: hidden;
+      transition: color 0.4s ease;
+    }
+
+    .reservar-form__btn::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: var(--gold-gradient);
+      transform: translateX(-102%);
+      transition: transform 0.5s var(--ease-out-expo);
+    }
+
+    .reservar-form__btn:hover::before { transform: translateX(0); }
+    .reservar-form__btn:hover { color: var(--navy-deep); }
+
+    .reservar-form__btn span { position: relative; z-index: 1; }
+
+    .reservar-form__privacy {
+      font-family: 'Raleway', Arial, sans-serif;
+      font-weight: 200;
+      font-size: 0.6rem;
+      letter-spacing: 0.06em;
+      color: rgba(248, 244, 236, 0.22);
+      line-height: 1.8;
+      max-width: 28ch;
+    }
+
+    /* ── Location strip ── */
+    .reservar-foot-strip {
+      background: var(--navy-deep);
+      border-top: 1px solid var(--border-subtle);
+      padding: clamp(1.5rem, 3vw, 2.5rem) clamp(2rem, 9vw, 9rem);
+      display: flex;
+      align-items: center;
+      gap: 1.5rem;
+    }
+
+    .reservar-foot-strip__icon {
+      color: var(--gold-start);
+      flex-shrink: 0;
+      opacity: 0.6;
+    }
+
+    .reservar-foot-strip__text {
+      font-family: 'Raleway', Arial, sans-serif;
+      font-weight: 200;
+      font-size: 0.68rem;
+      letter-spacing: 0.1em;
+      color: var(--text-muted);
+    }
+
+    .reservar-foot-strip__text strong {
+      color: var(--cream);
+      font-weight: 300;
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 960px) {
+      .reservar-inner {
+        grid-template-columns: 1fr;
+      }
+
+      .reservar-details {
+        position: static;
+        max-height: none;
+        border-right: none;
+        border-bottom: 1px solid var(--border-subtle);
+        padding: clamp(3rem, 6vw, 5rem) clamp(2rem, 6vw, 4rem);
+        /* Show all blocks side by side on tablet */
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+        gap: 0;
+      }
+
+      .reservar-details__block {
+        padding: 1.5rem 1rem;
+        border-bottom: none;
+        border-right: 1px solid var(--border-subtle);
+      }
+
+      .reservar-details__block:last-child { border-right: none; }
+
+      .reservar-form-wrap {
+        padding: clamp(3rem, 6vw, 5rem) clamp(2rem, 6vw, 4rem);
+      }
+    }
+
+    @media (max-width: 600px) {
+      .reservar-hero__scroll { display: none; }
+
+      .reservar-form__row {
+        grid-template-columns: 1fr;
+      }
+
+      .reservar-form__submit {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 1.5rem;
+      }
+
+      .reservar-details {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    @media (max-width: 400px) {
+      .reservar-details { grid-template-columns: 1fr; }
+    }
+
+    /* ═══════════════════════════════════════════════════════
+       PHOTO EDITORIAL SECTION
+    ═══════════════════════════════════════════════════════ */
+
+    .photo-editorial {
+      background: var(--navy-deep);
+      padding: clamp(5rem, 10vw, 9rem) clamp(2rem, 9vw, 9rem);
+      position: relative;
+    }
+
+    .photo-editorial::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 1px;
+      background: linear-gradient(to right, transparent 0%, rgba(201,168,76,0.3) 50%, transparent 100%);
+    }
+
+    .photo-editorial__inner {
+      max-width: var(--max-wide);
+      margin: 0 auto;
+    }
+
+    /* Centred eyebrow divider */
+    .photo-editorial__header {
+      display: flex;
+      align-items: center;
+      gap: 1.5rem;
+      margin-bottom: clamp(3.5rem, 7vh, 6rem);
+    }
+
+    .photo-editorial__header-rule {
+      flex: 1;
+      height: 1px;
+      background: var(--border-subtle);
+    }
+
+    .photo-editorial__header-label {
+      font-family: 'Raleway', Arial, sans-serif;
+      font-weight: 200;
+      font-size: 0.62rem;
+      letter-spacing: 0.4em;
+      text-transform: uppercase;
+      color: var(--gold-start);
+      white-space: nowrap;
+    }
+
+    /* Asymmetric two-photo grid */
+    .photo-editorial__grid {
+      display: grid;
+      grid-template-columns: 56fr 44fr;
+      gap: clamp(1.5rem, 3vw, 2.5rem);
+      align-items: start;
+    }
+
+    .photo-editorial__item {
+      display: flex;
+      flex-direction: column;
+      gap: 1.1rem;
+    }
+
+    /* Second photo offset downward for visual tension */
+    .photo-editorial__item--offset {
+      margin-top: clamp(4rem, 9vw, 8rem);
+    }
+
+    /* ── Photo frame with gold corner brackets ── */
+    .photo-frame {
+      position: relative;
+    }
+
+    /* Four L-shaped gold corners */
+    .photo-frame__corner {
+      position: absolute;
+      width: 26px;
+      height: 26px;
+      z-index: 3;
+      pointer-events: none;
+      transition: width 0.4s var(--ease-out-expo), height 0.4s var(--ease-out-expo), opacity 0.4s ease;
+      opacity: 0.7;
+    }
+
+    .photo-frame:hover .photo-frame__corner {
+      width: 36px;
+      height: 36px;
+      opacity: 1;
+    }
+
+    .photo-frame__corner--tl { top: 12px; left: 12px; border-top: 1px solid var(--gold-start); border-left: 1px solid var(--gold-start); }
+    .photo-frame__corner--tr { top: 12px; right: 12px; border-top: 1px solid var(--gold-start); border-right: 1px solid var(--gold-start); }
+    .photo-frame__corner--bl { bottom: 12px; left: 12px; border-bottom: 1px solid var(--gold-start); border-left: 1px solid var(--gold-start); }
+    .photo-frame__corner--br { bottom: 12px; right: 12px; border-bottom: 1px solid var(--gold-start); border-right: 1px solid var(--gold-start); }
+
+    /* Thin outer glow border */
+    .photo-frame::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border: 1px solid rgba(201, 168, 76, 0.12);
+      z-index: 2;
+      pointer-events: none;
+      transition: border-color 0.4s ease;
+    }
+
+    .photo-frame:hover::before {
+      border-color: rgba(201, 168, 76, 0.28);
+    }
+
+    .photo-frame__inner {
+      overflow: hidden;
+      position: relative;
+    }
+
+    /* Portrait aspect for the woman photo */
+    .photo-editorial__item--tall .photo-frame__inner {
+      aspect-ratio: 3 / 4;
+    }
+
+    /* Landscape for the craft photo */
+    .photo-editorial__item--offset .photo-frame__inner {
+      aspect-ratio: 4 / 3;
+    }
+
+    .photo-frame__inner img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.9s var(--ease-out-expo), filter 0.6s ease;
+      filter: brightness(0.9) contrast(1.03) saturate(0.92);
+    }
+
+    .photo-frame:hover .photo-frame__inner img {
+      transform: scale(1.04);
+      filter: brightness(0.95) contrast(1.02) saturate(1);
+    }
+
+    /* Vignette overlay */
+    .photo-frame__inner::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        to bottom,
+        transparent 55%,
+        rgba(10, 15, 30, 0.35) 100%
+      );
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    /* Caption row: number + text */
+    .photo-editorial__caption {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      padding-left: 12px;
+    }
+
+    .photo-editorial__caption-num {
+      font-family: 'Raleway', Arial, sans-serif;
+      font-weight: 200;
+      font-size: 0.58rem;
+      letter-spacing: 0.25em;
+      color: var(--gold-start);
+      opacity: 0.65;
+    }
+
+    /* Thin separator dot */
+    .photo-editorial__caption-sep {
+      width: 3px;
+      height: 3px;
+      border-radius: 50%;
+      background: var(--gold-start);
+      opacity: 0.35;
+      flex-shrink: 0;
+    }
+
+    .photo-editorial__caption-text {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-style: italic;
+      font-weight: 300;
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      letter-spacing: 0.04em;
+    }
+
+    /* Photo section responsive */
+    @media (max-width: 720px) {
+      .photo-editorial__grid {
+        grid-template-columns: 1fr;
+        gap: clamp(2.5rem, 6vw, 4rem);
+      }
+
+      .photo-editorial__item--offset {
+        margin-top: 0;
+      }
+
+      .photo-editorial__item--tall .photo-frame__inner,
+      .photo-editorial__item--offset .photo-frame__inner {
+        aspect-ratio: 4 / 3;
+      }
+    }
+  </style>
 </head>
 
 <body>
 
-  <!-- =========================================================
-       NAVIGATION
-  ========================================================= -->
+  <!-- ═══ NAVIGATION ═══════════════════════════════════════════ -->
   <nav class="nav load-hidden" data-load-delay="0">
     <a href="index.html" class="nav__logo">
       Manuel Fernández
@@ -36,153 +763,216 @@
     </div>
 
     <button class="nav__hamburger" aria-label="Abrir menú" type="button">
-      <span></span>
-      <span></span>
-      <span></span>
+      <span></span><span></span><span></span>
     </button>
   </nav>
 
-  <!-- =========================================================
-       PAGE HERO — typographic, no photo
-  ========================================================= -->
-  <section class="ctc-hero">
-    <div class="ctc-hero__grain" aria-hidden="true">
-      <svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%">
-        <filter id="ctc-hero-grain">
-          <feTurbulence type="fractalNoise" baseFrequency="0.68" numOctaves="4" stitchTiles="stitch"/>
-          <feColorMatrix type="saturate" values="0"/>
-        </filter>
-        <rect width="100%" height="100%" filter="url(#ctc-hero-grain)" opacity="0.06"/>
-      </svg>
-    </div>
-    <span class="ctc-hero__ghost" aria-hidden="true">Reservar</span>
-    <div class="ctc-hero__content">
-      <div class="page-hero__text-block">
-        <span class="page-hero__eyebrow">Dé el Primer Paso</span>
-        <div class="page-hero__hero-rule" aria-hidden="true"></div>
-        <h1 class="page-hero__title page-hero__title--split">
-          <span class="ph-line-light">Reserve su</span>
-          <span class="ph-line-bold">Medida</span>
-        </h1>
-      </div>
-      <span class="ctc-hero__corner-stat" aria-hidden="true">Primera consulta sin cargo</span>
+  <!-- ═══ HERO — PURE TYPOGRAPHY ══════════════════════════════ -->
+  <section class="reservar-hero" id="top">
+    <span class="reservar-hero__eyebrow" id="rHeroEyebrow">
+      Primera consulta · Sin compromiso · Desde 1978
+    </span>
+
+    <div class="reservar-hero__rule" id="rHeroRule"></div>
+
+    <h1 class="reservar-hero__title" id="rHeroTitle">
+      Reserve<br><em>su medida</em>
+    </h1>
+
+    <p class="reservar-hero__sub" id="rHeroSub">
+      Le dedicamos el tiempo que necesite · Sin prisa · Sin precio
+    </p>
+
+    <div class="reservar-hero__scroll" id="rHeroScroll" aria-hidden="true">
+      <div class="reservar-hero__scroll-line"></div>
+      <span class="reservar-hero__scroll-label">Reservar</span>
     </div>
   </section>
 
-  <!-- =========================================================
-       CONTACT SPLIT
-  ========================================================= -->
-  <div class="ctc-split">
+  <!-- ═══ PHOTO EDITORIAL ══════════════════════════════════════ -->
+  <section class="photo-editorial">
+    <div class="photo-editorial__inner">
 
-    <!-- LEFT: Sticky portrait photo -->
-    <div class="ctc-photo">
-      <img src="photos/female-client.png" alt="Cliente en consulta de sastrería" loading="lazy">
-    </div>
+      <div class="photo-editorial__header reveal">
+        <div class="photo-editorial__header-rule"></div>
+        <span class="photo-editorial__header-label">El Atelier</span>
+        <div class="photo-editorial__header-rule"></div>
+      </div>
 
-    <!-- RIGHT: Info + Form -->
-    <div class="ctc-body">
+      <div class="photo-editorial__grid">
 
-      <!-- Info block -->
-      <div class="ctc-info">
-        <p class="label label--gold label--mb">Visítenos</p>
-        <h2 class="ctc-info__title">Primera consulta<br>sin compromiso</h2>
-        <p class="ctc-info__sub">Le dedicamos el tiempo que necesite. Sin prisa. Sin precio.</p>
-
-        <div class="ctc-details">
-          <div class="ctc-detail">
-            <span class="ctc-detail__label">Dirección</span>
-            <span class="ctc-detail__value">Calle Serrano, 42<br>28001 Madrid, España</span>
+        <!-- Photo 1: Female client — portrait, tall -->
+        <div class="photo-editorial__item photo-editorial__item--tall reveal">
+          <div class="photo-frame">
+            <span class="photo-frame__corner photo-frame__corner--tl"></span>
+            <span class="photo-frame__corner photo-frame__corner--tr"></span>
+            <span class="photo-frame__corner photo-frame__corner--bl"></span>
+            <span class="photo-frame__corner photo-frame__corner--br"></span>
+            <div class="photo-frame__inner">
+              <img
+                src="photos/female-client.png"
+                alt="Clienta en el atelier de Sastrería Manuel Fernández"
+                loading="lazy"
+                style="object-position: center 18%;" />
+            </div>
           </div>
-          <div class="ctc-detail">
-            <span class="ctc-detail__label">Horario</span>
-            <span class="ctc-detail__value">
-              Lunes a Viernes · 10:00 — 19:00<br>
-              Sábados · 10:00 — 14:00
-            </span>
-          </div>
-          <div class="ctc-detail">
-            <span class="ctc-detail__label">Teléfono</span>
-            <a href="tel:+34915550178" class="ctc-detail__value">+34 91 555 0178</a>
-          </div>
-          <div class="ctc-detail">
-            <span class="ctc-detail__label">Email</span>
-            <a href="mailto:info@manuelfernandez.es" class="ctc-detail__value">info@manuelfernandez.es</a>
+          <div class="photo-editorial__caption">
+            <span class="photo-editorial__caption-num">01</span>
+            <span class="photo-editorial__caption-sep"></span>
+            <span class="photo-editorial__caption-text">La experiencia bespoke</span>
           </div>
         </div>
 
-        <p class="ctc-info__quote">"El lujo es tener tiempo<br>para hacer las cosas bien."</p>
+        <!-- Photo 2: Craft fitting — landscape, offset down -->
+        <div class="photo-editorial__item photo-editorial__item--offset reveal">
+          <div class="photo-frame">
+            <span class="photo-frame__corner photo-frame__corner--tl"></span>
+            <span class="photo-frame__corner photo-frame__corner--tr"></span>
+            <span class="photo-frame__corner photo-frame__corner--bl"></span>
+            <span class="photo-frame__corner photo-frame__corner--br"></span>
+            <div class="photo-frame__inner">
+              <img
+                src="photos/craft-fitting.png"
+                alt="Maestro sastre en prueba de medida"
+                loading="lazy"
+                style="object-position: center center;" />
+            </div>
+          </div>
+          <div class="photo-editorial__caption">
+            <span class="photo-editorial__caption-num">02</span>
+            <span class="photo-editorial__caption-sep"></span>
+            <span class="photo-editorial__caption-text">El arte de la medida</span>
+          </div>
+        </div>
+
       </div>
+    </div>
+  </section>
 
-      <!-- Gold divider -->
-      <div class="ctc-divider" aria-hidden="true"></div>
+  <!-- ═══ BODY: DETAILS + FORM ════════════════════════════════ -->
+  <div class="reservar-body" id="reservar">
+    <div class="reservar-inner">
 
-      <!-- Form block -->
-      <div class="ctc-form-block">
-        <h2 class="ctc-form__heading">Solicite su cita</h2>
-        <p class="ctc-form__sub">Completaremos la reserva en menos de 24 horas</p>
+      <!-- LEFT: Sticky contact details -->
+      <aside class="reservar-details">
 
-        <form class="form ctc-form" novalidate>
+        <div class="reservar-details__block reveal">
+          <span class="reservar-details__label">Dirección</span>
+          <p class="reservar-details__value">
+            Calle Serrano, 42<br />
+            28001 Madrid
+          </p>
+        </div>
 
-          <div class="form__row">
-            <div class="form__field">
-              <label class="form__label" for="nombre">Nombre</label>
-              <input class="form__input" type="text" id="nombre" name="nombre" placeholder="Javier"
-                autocomplete="given-name" required />
+        <div class="reservar-details__block reveal">
+          <span class="reservar-details__label">Horario Urban</span>
+          <div class="reservar-details__horario">
+            <span class="reservar-details__horario-value">Lunes a Sábado<br />10:00 — 21:00</span>
+          </div>
+        </div>
+
+        <div class="reservar-details__block reveal">
+          <span class="reservar-details__label">Horario Classic</span>
+          <div class="reservar-details__horario">
+            <span class="reservar-details__horario-value">Lunes a Viernes<br />10:00 — 20:30</span>
+          </div>
+          <div class="reservar-details__horario" style="margin-top:1rem;">
+            <span class="reservar-details__horario-value">Sábado<br />10:00 — 14:00</span>
+          </div>
+        </div>
+
+        <div class="reservar-details__block reveal">
+          <span class="reservar-details__label">Teléfono Urban</span>
+          <p class="reservar-details__value">
+            <a href="tel:+34916766303">91 676 63 03</a>
+          </p>
+        </div>
+
+        <div class="reservar-details__block reveal">
+          <span class="reservar-details__label">Correo Electrónico</span>
+          <p class="reservar-details__value">
+            <a href="mailto:info@manuelfernandez.es">info@<br />manuelfernandez.es</a>
+          </p>
+        </div>
+
+        <div class="reservar-details__block reveal">
+          <p class="reservar-details__quote">
+            "El lujo es tener tiempo<br />para hacer las cosas bien."
+          </p>
+        </div>
+
+      </aside>
+
+      <!-- RIGHT: Appointment form -->
+      <div class="reservar-form-wrap">
+        <h2 class="reservar-form-wrap__heading reveal">Solicite<br>su cita</h2>
+        <p class="reservar-form-wrap__sub reveal">Responderemos en menos de 24 horas laborables</p>
+
+        <form class="reservar-form" id="reservarForm" novalidate>
+
+          <div class="reservar-form__row">
+            <div class="reservar-form__field reveal">
+              <label class="reservar-form__label" for="nombre">Nombre</label>
+              <input class="reservar-form__input" type="text" id="nombre" name="nombre"
+                placeholder="Javier" autocomplete="given-name" required />
             </div>
-            <div class="form__field">
-              <label class="form__label" for="apellidos">Apellidos</label>
-              <input class="form__input" type="text" id="apellidos" name="apellidos" placeholder="García López"
-                autocomplete="family-name" required />
+            <div class="reservar-form__field reveal">
+              <label class="reservar-form__label" for="apellidos">Apellidos</label>
+              <input class="reservar-form__input" type="text" id="apellidos" name="apellidos"
+                placeholder="García López" autocomplete="family-name" required />
             </div>
           </div>
 
-          <div class="form__row">
-            <div class="form__field">
-              <label class="form__label" for="email">Correo electrónico</label>
-              <input class="form__input" type="email" id="email" name="email" placeholder="javier@empresa.es"
-                autocomplete="email" required />
+          <div class="reservar-form__row">
+            <div class="reservar-form__field reveal">
+              <label class="reservar-form__label" for="email">Correo electrónico</label>
+              <input class="reservar-form__input" type="email" id="email" name="email"
+                placeholder="javier@empresa.es" autocomplete="email" required />
             </div>
-            <div class="form__field">
-              <label class="form__label" for="telefono">Teléfono</label>
-              <input class="form__input" type="tel" id="telefono" name="telefono" placeholder="+34 6XX XXX XXX"
-                autocomplete="tel" />
+            <div class="reservar-form__field reveal">
+              <label class="reservar-form__label" for="telefono">Teléfono</label>
+              <input class="reservar-form__input" type="tel" id="telefono" name="telefono"
+                placeholder="+34 6XX XXX XXX" autocomplete="tel" />
             </div>
           </div>
 
-          <div class="form__field">
-            <label class="form__label" for="servicio">Servicio de interés</label>
-            <select class="form__select" id="servicio" name="servicio">
-              <option value="" disabled selected>Seleccione un servicio</option>
-              <option value="traje-medida">Traje a Medida</option>
-              <option value="traje-novio">Traje de Novio</option>
-              <option value="camisa-medida">Camisa a Medida</option>
-              <option value="alteraciones">Alteraciones y Arreglos</option>
-              <option value="corporativo">Uniforme Corporativo</option>
-              <option value="accesorios">Accesorios</option>
-              <option value="consulta">Consulta General</option>
-            </select>
+          <div class="reservar-form__field reveal">
+            <label class="reservar-form__label" for="servicio">Servicio de interés</label>
+            <div class="reservar-form__select-wrap">
+              <select class="reservar-form__select" id="servicio" name="servicio">
+                <option value="" disabled selected>Seleccione un servicio</option>
+                <option value="traje-medida">Traje a Medida</option>
+                <option value="traje-novio">Traje de Novio</option>
+                <option value="camisa-medida">Camisa a Medida</option>
+                <option value="alteraciones">Alteraciones y Arreglos</option>
+                <option value="corporativo">Uniforme Corporativo</option>
+                <option value="accesorios">Accesorios</option>
+                <option value="consulta">Consulta General</option>
+              </select>
+            </div>
           </div>
 
-          <div class="form__field">
-            <label class="form__label" for="fecha">Fecha preferida</label>
-            <input class="form__input" type="date" id="fecha" name="fecha" min="" />
+          <div class="reservar-form__field reveal">
+            <label class="reservar-form__label" for="fecha">Fecha preferida</label>
+            <input class="reservar-form__input" type="date" id="fecha" name="fecha" />
           </div>
 
-          <div class="form__field">
-            <label class="form__label" for="mensaje">Mensaje (opcional)</label>
-            <textarea class="form__textarea" id="mensaje" name="mensaje"
+          <div class="reservar-form__field reveal">
+            <label class="reservar-form__label" for="mensaje">Mensaje (opcional)</label>
+            <textarea class="reservar-form__textarea" id="mensaje" name="mensaje"
               placeholder="Cuéntenos brevemente para qué ocasión necesita el traje..."
               rows="3"></textarea>
           </div>
 
-          <button type="submit" class="btn btn--gold btn--full">
-            <span>Enviar Solicitud</span>
-          </button>
-
-          <p class="form__privacy">
-            Sus datos están seguros. No los compartiremos con terceros.<br>
-            Responderemos en menos de 24 horas en días laborables.
-          </p>
+          <div class="reservar-form__submit reveal">
+            <button type="submit" class="reservar-form__btn">
+              <span>Enviar Solicitud</span>
+            </button>
+            <p class="reservar-form__privacy">
+              Sus datos están seguros.<br />
+              No los compartiremos con terceros.
+            </p>
+          </div>
 
         </form>
       </div>
@@ -190,26 +980,20 @@
     </div>
   </div>
 
-  <!-- =========================================================
-       LOCATION STRIP
-  ========================================================= -->
-  <div class="location-strip">
-    <div class="location-strip__icon">
-      <svg width="24" height="30" viewBox="0 0 24 30" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-        <path
-          d="M12 0C7.03 0 3 4.03 3 9C3 15.75 12 27 12 27C12 27 21 15.75 21 9C21 4.03 16.97 0 12 0ZM12 12C10.34 12 9 10.66 9 9C9 7.34 10.34 6 12 6C13.66 6 15 7.34 15 9C15 10.66 13.66 12 12 12Z"
-          fill="currentColor" />
+  <!-- ═══ LOCATION STRIP ══════════════════════════════════════ -->
+  <div class="reservar-foot-strip">
+    <div class="reservar-foot-strip__icon" aria-hidden="true">
+      <svg width="18" height="24" viewBox="0 0 24 30" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M12 0C7.03 0 3 4.03 3 9C3 15.75 12 27 12 27C12 27 21 15.75 21 9C21 4.03 16.97 0 12 0ZM12 12C10.34 12 9 10.66 9 9C9 7.34 10.34 6 12 6C13.66 6 15 7.34 15 9C15 10.66 13.66 12 12 12Z" fill="currentColor"/>
       </svg>
     </div>
-    <div class="location-strip__text">
+    <p class="reservar-foot-strip__text">
       <strong>Sastrería Manuel Fernández</strong>
-      Calle Serrano, 42 · 28001 Madrid · Metro Serrano (Línea 4) · Parking en Calle Claudio Coello
-    </div>
+      · Calle Serrano, 42 · 28001 Madrid · Metro Serrano (Línea 4) · Parking en Calle Claudio Coello
+    </p>
   </div>
 
-  <!-- =========================================================
-       FOOTER
-  ========================================================= -->
+  <!-- ═══ FOOTER ═══════════════════════════════════════════════ -->
   <footer class="footer">
     <div class="footer__inner">
       <div class="footer__brand">
@@ -218,7 +1002,7 @@
           <span>Sastrería · Desde 1978</span>
         </div>
         <p class="footer__tagline">
-          Artesanía bespoke en el corazón de Madrid.
+          Artesanía bespoke en el corazón de Madrid.<br>
           Porque la excelencia no admite atajos.
         </p>
       </div>
@@ -229,7 +1013,7 @@
           <li><a href="index.html" class="footer__link">Inicio</a></li>
           <li><a href="servicios.html" class="footer__link">Servicios</a></li>
           <li><a href="historia.html" class="footer__link">Historia</a></li>
-          <li><a href="contacto.html" class="footer__link">Contacto</a></li>
+          <li><a href="contacto.html" class="footer__link">Reservar</a></li>
         </ul>
       </div>
 
@@ -250,11 +1034,12 @@
           Calle Serrano, 42<br />
           28001 Madrid<br />
           <br />
-          +34 91 555 0178<br />
+          91 676 63 03<br />
           info@manuelfernandez.es<br />
           <br />
-          Lun–Vie · 10h–19h<br />
-          Sábados · 10h–14h
+          Urban: Lun–Sáb · 10h–21h<br />
+          Classic: Lun–Vie · 10h–20:30h<br />
+          Classic Sáb · 10h–14h
         </address>
       </div>
     </div>
@@ -270,9 +1055,63 @@
 
   <script src="main.js"></script>
   <script>
-    // Set date input minimum to today
+    // Set date minimum to today
     document.getElementById('fecha').min = new Date().toISOString().split('T')[0];
+
+    // Choreographed hero entrance
+    (function () {
+      var eyebrow = document.getElementById('rHeroEyebrow');
+      var rule    = document.getElementById('rHeroRule');
+      var title   = document.getElementById('rHeroTitle');
+      var sub     = document.getElementById('rHeroSub');
+      var scroll  = document.getElementById('rHeroScroll');
+
+      function addVis(el, delay) {
+        if (!el) return;
+        setTimeout(function () { el.classList.add('vis'); }, delay);
+      }
+
+      addVis(eyebrow, 350);
+      addVis(rule,    550);
+      addVis(title,   650);
+      addVis(sub,     1050);
+      addVis(scroll,  1300);
+    })();
+
+    // Scroll indicator → jump to form
+    var rScroll = document.getElementById('rHeroScroll');
+    if (rScroll) {
+      rScroll.addEventListener('click', function () {
+        var target = document.getElementById('reservar');
+        if (target) {
+          var top = target.getBoundingClientRect().top + window.scrollY - 80;
+          window.scrollTo({ top: top, behavior: 'smooth' });
+        }
+      });
+    }
+
+    // Form submit feedback
+    var reservarForm = document.getElementById('reservarForm');
+    if (reservarForm) {
+      reservarForm.addEventListener('submit', function (e) {
+        e.preventDefault();
+        var btn  = reservarForm.querySelector('.reservar-form__btn');
+        var span = btn ? btn.querySelector('span') : null;
+        if (!span) return;
+        span.textContent = 'Enviando...';
+        btn.style.pointerEvents = 'none';
+        btn.style.opacity = '0.6';
+        setTimeout(function () {
+          span.textContent = 'Solicitud Enviada ✓';
+          btn.style.opacity = '1';
+          setTimeout(function () {
+            span.textContent = 'Enviar Solicitud';
+            btn.style.pointerEvents = '';
+            reservarForm.reset();
+          }, 3000);
+        }, 1200);
+      });
+    }
   </script>
 </body>
-
 </html>
